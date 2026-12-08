@@ -17,6 +17,7 @@ import {
   type TeammatePrompt,
   teammatePrompts,
   withoutHandoff,
+  withoutTaskUpdateMark,
 } from "./agent/delivery-content";
 import {
   imageGenerationAspectRatio,
@@ -188,7 +189,7 @@ export function promptMessage(
     replyToMessageId: delivery?.replyToMessageId,
     attachments: delivery?.attachments,
     delivery: delivery ? { id: delivery.id, status: delivery.status, position: delivery.position } : undefined,
-    text: delivery?.text ?? row.text,
+    text: context?.senderTaskId ? withoutTaskUpdateMark(delivery?.text ?? row.text) : (delivery?.text ?? row.text),
     createdAt: delivery?.createdAt ?? row.createdAt,
     status: "completed",
     ...(delivery?.sender.kind === "agent"
